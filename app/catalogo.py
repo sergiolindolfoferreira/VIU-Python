@@ -70,8 +70,8 @@ EJERCICIOS = [
         "titulo": "Web scraping del S&P 500",
         "icono": ":material/travel_explore:",
         "resumen": "Las tablas de componentes y cambios del S&P 500 en Wikipedia.",
-        "datos": "Wikipedia (requiere conexión)",
-        "interactivo": False,  # True cuando su página tenga la versión interactiva
+        "datos": "Wikipedia y CSV guardados",
+        "interactivo": True,
         "notebook": "entrega/ejercicio5.ipynb",
         "parametros": {
             "Componentes": "List_of_S&P_500_companies",
