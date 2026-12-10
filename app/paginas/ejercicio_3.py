@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from componentes import (MORADO_VIU, NARANJA_VIU, ajustar_fechas_al_rango, aviso_fechas_ajustadas, barra_parametros,
-                         cabecera_ejercicio, iniciar_parametros, mostrar_codigo)
+                         cabecera_ejercicio, parametros_del_enunciado, iniciar_parametros, mostrar_codigo)
 from logica import ejercicio3
 from logica.ejercicio3 import ACTIVOS, detectar_cruces, medias_moviles, tramos, variacion_tras_cruces
 
@@ -120,6 +120,7 @@ with codigo:
 
 # --- Explicación --------------------------------------------------------------------------------
 with explicacion:
+    parametros_del_enunciado(3)
     st.markdown(
         "#### Media móvil simple (SMA)\n"
         "La **SMA50** de un día es la media de los cierres de ese día y de las 49 sesiones anteriores "

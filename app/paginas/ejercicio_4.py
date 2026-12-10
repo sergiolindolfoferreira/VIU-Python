@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from componentes import (MORADO_VIU, NARANJA_VIU, ajustar_fechas_al_rango, aviso_fechas_ajustadas, barra_parametros,
-                         cabecera_ejercicio, iniciar_parametros, mostrar_codigo)
+                         cabecera_ejercicio, parametros_del_enunciado, iniciar_parametros, mostrar_codigo)
 from logica import ejercicio3, ejercicio4
 from logica.ejercicio3 import ACTIVOS
 from logica.ejercicio4 import (MESES, antes_y_despues, comparar_sin_relleno, extremos_del_anio, festivos,
@@ -161,6 +161,7 @@ with codigo:
 
 # --- Explicación --------------------------------------------------------------------------------
 with explicacion:
+    parametros_del_enunciado(4)
     st.markdown(
         "#### Calendario de la bolsa y calendario natural\n"
         "El CSV solo tiene los días en los que hubo cotización. Con `pd.date_range(..., freq=\"D\")` se crea "

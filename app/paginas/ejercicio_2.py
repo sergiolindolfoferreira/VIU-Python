@@ -4,7 +4,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from componentes import MORADO_VIU, NARANJA_VIU, barra_parametros, cabecera_ejercicio, iniciar_parametros, mostrar_codigo
+from componentes import (MORADO_VIU, NARANJA_VIU, barra_parametros, cabecera_ejercicio, iniciar_parametros,
+                         mostrar_codigo, parametros_del_enunciado)
 from logica import ejercicio2
 from logica.ejercicio2 import MESES, analizar, base_100, cierres_del_mes, frases_comparativas, tabla_resumen
 from logica.entrega import fu
@@ -120,6 +121,7 @@ with codigo:
 
 # --- Explicación --------------------------------------------------------------------------------
 with explicacion:
+    parametros_del_enunciado(2)
     st.markdown(
         "#### Qué se descarga\n"
         "- **Cierre sin ajustar** (`auto_adjust=False`, columna `Close`), como pide el enunciado. "

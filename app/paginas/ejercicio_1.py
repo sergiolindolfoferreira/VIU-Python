@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from componentes import cabecera_ejercicio, mostrar_codigo
+from componentes import cabecera_ejercicio, parametros_del_enunciado, mostrar_codigo
 from logica import ejercicio1
 from logica.ejercicio1 import ejecutar_llamadas_enunciado, leer_precios, pasos_volatilidad, resumen_volatilidad
 from logica.entrega import fu
@@ -57,6 +57,7 @@ with codigo:
 
 # --- Explicación --------------------------------------------------------------------------------
 with explicacion:
+    parametros_del_enunciado(1)
     st.markdown("#### 1. Retorno")
     st.markdown("Cuánto ha cambiado un precio, en porcentaje del precio inicial:")
     st.latex(r"\text{retorno} = \frac{P_{\text{final}} - P_{\text{inicial}}}{P_{\text{inicial}}} \cdot 100")
