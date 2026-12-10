@@ -88,3 +88,46 @@ def test_ejercicio3_ajusta_las_fechas_al_cambiar_a_un_activo_con_menos_historia(
     assert not app.exception
     assert app.date_input(key="ej3_inicio").value == date(2005, 7, 1)
     assert any("se han ajustado las fechas" in i.value for i in app.info)
+
+
+def test_ejercicio4_muestra_los_numeros_del_notebook_y_ajusta_el_anio():
+    from datetime import date
+
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_4.py").run()
+    assert not app.exception
+    assert [m.value for m in app.metric][:4] == ["767", "1093", "326", "0"]
+    assert [m.value for m in app.metric][4:6] == ["Septiembre", "Febrero"]
+
+    # Si el periodo deja fuera el año analizado, se toma el último año del periodo
+    app.date_input(key="ej4_fin").set_value(date(2017, 6, 30)).run()
+    assert not app.exception
+    assert app.selectbox(key="ej4_anio").value == 2017
+
+    app.selectbox(key="ej4_activo").set_value("REE").run()
+    assert not app.exception
+
+
+def test_ejercicio4_desde_posterior_a_hasta_avisa_sin_romper_la_pagina():
+    from datetime import date
+
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_4.py").run()
+    app.date_input(key="ej4_inicio").set_value(date(2019, 1, 1)).run()
+
+    assert not app.exception
+    assert any("anterior a «Hasta»" in w.value for w in app.warning)
+    assert app.date_input(key="ej4_inicio").value == date(2019, 1, 1)  # los selectores siguen ahí
+    assert app.selectbox(key="ej4_anio").disabled
+
+
+def test_ejercicio4_solo_ofrece_anios_con_cotizaciones():
+    """El 01/01/2019 no tiene cotización: 2019 no debe aparecer como año analizable."""
+    from datetime import date
+
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_4.py").run()
+    app.date_input(key="ej4_fin").set_value(date(2019, 1, 1)).run()
+
+    assert not app.exception
+    assert app.selectbox(key="ej4_anio").options == ["2016", "2017", "2018"]
