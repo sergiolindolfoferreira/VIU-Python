@@ -131,3 +131,16 @@ def test_ejercicio4_solo_ofrece_anios_con_cotizaciones():
 
     assert not app.exception
     assert app.selectbox(key="ej4_anio").options == ["2016", "2017", "2018"]
+
+
+def test_ejercicio5_muestra_los_resultados_del_notebook_sin_conexion():
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_5.py").run()
+    assert not app.exception
+    valores = [m.value for m in app.metric]
+    assert valores[:3] == ["503 × 8", "416 × 7", "BNY Mellon"]
+
+    app.selectbox(key="ej5_sector").set_value("Financials").run()
+    assert not app.exception
+    app.text_input(key="ej5_buscar").input("DuPont").run()
+    assert any("contienen «DuPont»" in c.value for c in app.caption)
