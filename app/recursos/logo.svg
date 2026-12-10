@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="48" viewBox="0 0 260 48">
+  <!-- Logotipo propio de la app: un cuadrado naranja con «TF» y el nombre en blanco -->
+  <rect x="0" y="4" width="40" height="40" rx="4" fill="#F25518"/>
+  <text x="20" y="31" font-family="Georgia, serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">TF</text>
+  <text x="52" y="22" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Explorador del</text>
+  <text x="52" y="40" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Trabajo Final</text>
+</svg>
