@@ -1,0 +1,8 @@
+{
+  // Extensiones recomendadas para abrir y ejecutar los notebooks del trabajo.
+  // VS Code las propone al abrir la carpeta («Instalar todas»).
+  "recommendations": [
+    "ms-python.python",
+    "ms-toolsai.jupyter"
+  ]
+}
