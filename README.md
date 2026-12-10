@@ -2,6 +2,20 @@
 
 Trabajo Final - VIU PIAS - Introducción a Python (finanzas con pandas).
 
+## Contexto
+
+Este repositorio contiene el **Trabajo Final Evaluable** de la asignatura **Introducción a Python** (obligatoria, 6 ECTS) del [Máster de Formación Permanente en Inteligencia Artificial Aplicada a las Finanzas](https://www.universidadviu.com/es/master-inteligencia-artificial-aplicada-finanzas) de la **VIU - Universidad Internacional de Valencia**. Es un máster propio online de 60 ECTS.
+
+La asignatura sienta la base de programación del resto del máster: Python, NumPy y pandas aplicados a datos financieros. El trabajo tiene cinco ejercicios, de 2 puntos cada uno:
+
+| Ejercicio | Tema | Datos |
+|---|---|---|
+| 1 | Modularización y funciones (`finanzas_utils.py`) | Valores de prueba del enunciado |
+| 2 | Comparador de acciones con yfinance | Yahoo Finance, 2024 |
+| 3 | Análisis técnico: cruces de medias móviles (Golden/Death Cross) | `datos/SAN.csv`, 2014–2018 |
+| 4 | Series temporales: huecos, relleno y remuestreo mensual | `datos/NTGY.csv`, 2016–2018 |
+| 5 | Web scraping del S&P 500 en Wikipedia | Wikipedia (requiere conexión) |
+
 ## Estructura del repositorio
 
 ```
