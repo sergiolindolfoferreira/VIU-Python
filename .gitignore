@@ -9,7 +9,9 @@ __pycache__/
 
 # Archivos del sistema y del editor
 .DS_Store
-.vscode/
+# (se comparte solo la lista de extensiones recomendadas)
+.vscode/*
+!.vscode/extensions.json
 
 # Variables de entorno y credenciales
 .env
