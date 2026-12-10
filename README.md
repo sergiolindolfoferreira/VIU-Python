@@ -21,23 +21,31 @@ La asignatura sienta la base de programación del resto del máster: Python, Num
 El repositorio tiene dos partes:
 
 - **`entrega/`**: lo que se evalúa, tal como lo pide el enunciado. Es autónoma: se puede abrir, ejecutar o comprimir por sí sola.
-- **`app/`** (en preparación): un extra, el *Explorador del Trabajo Final*, una aplicación interactiva para recorrer los ejercicios, cambiar sus parámetros y ver el código.
+- **`app/`**: un extra, el *Explorador del Trabajo Final*, una aplicación Streamlit para recorrer los ejercicios, cambiar sus parámetros y ver el código. Reutiliza `entrega/finanzas_utils.py` (en construcción: por ahora tiene la navegación, el inicio y la referencia de funciones).
 
 ```
 VIU-Python/
-├── Trabajo_final_enunciado.pdf   Enunciado del trabajo (fuente de verdad)
-├── entrega/                      Entregables del trabajo
-│   ├── finanzas_utils.py         Ejercicio 1: módulo con las funciones financieras
-│   └── datos/                    Datos de los ejercicios 3 y 4
-│       ├── SAN.csv               Banco Santander
-│       ├── NTGY.csv              Naturgy
-│       └── REE.csv               Red Eléctrica
+├── Trabajo_final_enunciado.pdf     Enunciado del trabajo (fuente de verdad)
+├── entrega/                        Entregables del trabajo
+│   ├── finanzas_utils.py           Ejercicio 1: módulo con las funciones financieras
+│   ├── ejercicio1.ipynb … ejercicio5.ipynb
+│   ├── sp500_componentes.csv       Ejercicio 5: componentes del S&P 500
+│   ├── sp500_cambios.csv           Ejercicio 5: cambios en el índice
+│   ├── datos/                      Datos de los ejercicios 3 y 4 (SAN, NTGY, REE)
+│   └── graficos/                   Gráficos guardados por los notebooks
+├── app/                            Explorador del Trabajo Final (Streamlit)
+│   ├── main.py                     Punto de entrada y navegación
+│   ├── catalogo.py                 Ejercicios y parámetros del enunciado
+│   ├── componentes.py              Piezas de interfaz compartidas
+│   ├── logica/                     Cálculos sin interfaz (los prueba pytest)
+│   └── paginas/                    Una página por sección
+├── tests/                          Pruebas con pytest
+├── .streamlit/config.toml          Tema de la app
+├── .vscode/                        Extensiones recomendadas y configuración de F5
 ├── docs/
-│   └── referencia_curso.md       Resumen de lo visto en las 12 clases
-└── requirements.txt              Librerías necesarias
+│   └── referencia_curso.md         Resumen de lo visto en las 12 clases
+└── requirements.txt                Librerías necesarias
 ```
-
-A medida que se resuelvan los ejercicios se añadirán a `entrega/` los notebooks (`ejercicio1.ipynb` … `ejercicio5.ipynb`), los dos CSV del ejercicio 5 (`sp500_componentes.csv` y `sp500_cambios.csv`) y la carpeta `graficos/`.
 
 ## Cómo ejecutarlo
 
@@ -49,6 +57,18 @@ A medida que se resuelvan los ejercicios se añadirán a `entrega/` los notebook
    python -m pip install -r requirements.txt
    ```
 
-2. Abrir la carpeta del repositorio en VS Code, abrir los notebooks de `entrega/`, elegir el kernel del entorno `.venv` y ejecutar cada notebook de arriba abajo («Restart» y «Run All»).
+2. **Notebooks:** abrir la carpeta del repositorio en VS Code, abrir los notebooks de `entrega/`, elegir el kernel del entorno `.venv` y ejecutar cada notebook de arriba abajo («Restart» y «Run All»).
+
+3. **App:** en VS Code, pulsar **F5** con la configuración «Explorador del Trabajo Final (Streamlit)», o desde la raíz del repositorio:
+
+   ```bash
+   streamlit run app/main.py
+   ```
+
+4. **Pruebas:** desde la raíz del repositorio:
+
+   ```bash
+   python -m pytest
+   ```
 
 Los ejercicios 2 (yfinance) y 5 (Wikipedia) necesitan conexión a internet. Los ejercicios 3 y 4 usan solo los CSV de `entrega/datos/`.

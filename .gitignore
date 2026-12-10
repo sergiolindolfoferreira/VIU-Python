@@ -9,9 +9,16 @@ __pycache__/
 
 # Archivos del sistema y del editor
 .DS_Store
-# (se comparte solo la lista de extensiones recomendadas)
+# (se comparten solo las extensiones recomendadas y la configuración de F5)
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
+
+# Configuración local de Claude Code
+.claude/
+
+# Caché de pytest
+.pytest_cache/
 
 # Variables de entorno y credenciales
 .env
