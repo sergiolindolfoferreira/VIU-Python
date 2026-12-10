@@ -5,7 +5,8 @@ from datetime import date
 import plotly.graph_objects as go
 import streamlit as st
 
-from componentes import MORADO_VIU, NARANJA_VIU, barra_parametros, cabecera_ejercicio, iniciar_parametros, mostrar_codigo
+from componentes import (MORADO_VIU, NARANJA_VIU, ajustar_fechas_al_rango, aviso_fechas_ajustadas, barra_parametros,
+                         cabecera_ejercicio, iniciar_parametros, mostrar_codigo)
 from logica import ejercicio3
 from logica.ejercicio3 import ACTIVOS, detectar_cruces, medias_moviles, tramos, variacion_tras_cruces
 
@@ -28,15 +29,7 @@ with resultado:
     iniciar_parametros("ej3", VALORES_ENUNCIADO)
     cierres = cargar(st.session_state["ej3_activo"])
     primera, ultima = cierres.index[0].date(), cierres.index[-1].date()
-    # Al cambiar de activo, las fechas elegidas pueden quedar fuera de sus datos (REE empieza
-    # el 01/07/2005): se llevan al día más cercano con datos antes de dibujar los selectores.
-    fechas_ajustadas = []
-    for clave in ("ej3_inicio", "ej3_fin"):
-        elegida = st.session_state[clave]
-        ajustada = min(max(elegida, primera), ultima)
-        if ajustada != elegida:
-            st.session_state[clave] = ajustada
-            fechas_ajustadas.append(f"{elegida:%d/%m/%Y} → {ajustada:%d/%m/%Y}")
+    fechas_ajustadas = ajustar_fechas_al_rango(("ej3_inicio", "ej3_fin"), primera, ultima)
     with st.container(border=True):
         barra_parametros("ej3", VALORES_ENUNCIADO)
         c1, c2, c3, c4, c5 = st.columns(5)
@@ -49,9 +42,7 @@ with resultado:
         c5.number_input("Media larga (sesiones)", min_value=3, max_value=600, step=1, key="ej3_larga")
 
     activo = st.session_state["ej3_activo"]
-    if fechas_ajustadas:
-        st.info(f"{activo} tiene datos del {primera:%d/%m/%Y} al {ultima:%d/%m/%Y}; se han ajustado las fechas: "
-                + ", ".join(fechas_ajustadas) + ".", icon=":material/info:")
+    aviso_fechas_ajustadas(activo, primera, ultima, fechas_ajustadas)
     inicio, fin = st.session_state["ej3_inicio"], st.session_state["ej3_fin"]
     corta, larga = int(st.session_state["ej3_corta"]), int(st.session_state["ej3_larga"])
     sma_c, sma_l = f"SMA{corta}", f"SMA{larga}"

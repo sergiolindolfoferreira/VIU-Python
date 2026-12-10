@@ -103,3 +103,28 @@ def barra_parametros(grupo, valores_enunciado):
             on_click=_restablecer,
             args=(grupo, valores_enunciado),
         )
+
+
+def ajustar_fechas_al_rango(claves, primera, ultima):
+    """
+    Lleva las fechas guardadas en st.session_state[clave] al rango [primera, ultima].
+
+    Hace falta al cambiar de activo: si una fecha elegida queda fuera de los datos del nuevo
+    activo, el selector de fecha no la acepta y Streamlit lanza una excepción. Se llama antes
+    de dibujar los selectores y devuelve los ajustes hechos («antes → después») para avisar.
+    """
+    ajustes = []
+    for clave in claves:
+        elegida = st.session_state[clave]
+        ajustada = min(max(elegida, primera), ultima)
+        if ajustada != elegida:
+            st.session_state[clave] = ajustada
+            ajustes.append(f"{elegida:%d/%m/%Y} → {ajustada:%d/%m/%Y}")
+    return ajustes
+
+
+def aviso_fechas_ajustadas(activo, primera, ultima, ajustes):
+    """Aviso de st.info con los ajustes hechos por ajustar_fechas_al_rango (si los hay)."""
+    if ajustes:
+        st.info(f"{activo} tiene datos del {primera:%d/%m/%Y} al {ultima:%d/%m/%Y}; se han ajustado las fechas: "
+                + ", ".join(ajustes) + ".", icon=":material/info:")

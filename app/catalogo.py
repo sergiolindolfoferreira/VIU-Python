@@ -55,7 +55,7 @@ EJERCICIOS = [
         "icono": ":material/calendar_month:",
         "resumen": "Huecos del calendario, relleno con forward fill y media mensual de Naturgy.",
         "datos": "entrega/datos/NTGY.csv",
-        "interactivo": False,  # True cuando su página tenga la versión interactiva
+        "interactivo": True,
         "notebook": "entrega/ejercicio4.ipynb",
         "parametros": {
             "Activo": "NTGY (Naturgy)",
