@@ -12,7 +12,7 @@ EJERCICIOS = [
         "icono": ":material/function:",
         "resumen": "El módulo finanzas_utils.py con tres funciones: retorno, volatilidad y su categoría.",
         "datos": "Valores de prueba del enunciado",
-        "interactivo": False,  # True cuando su página tenga la versión interactiva
+        "interactivo": True,  # True cuando su página tenga la versión interactiva
         "notebook": "entrega/ejercicio1.ipynb",
         "parametros": {
             "calcular_retorno": "(110, 100) · (45.5, 52) · (7.35, 6.30) · (10, 0)",
