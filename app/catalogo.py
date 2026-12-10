@@ -12,7 +12,6 @@ EJERCICIOS = [
         "icono": ":material/function:",
         "resumen": "El módulo finanzas_utils.py con tres funciones: retorno, volatilidad y su categoría.",
         "datos": "Valores de prueba del enunciado",
-        "interactivo": True,  # True cuando su página tenga la versión interactiva
         "notebook": "entrega/ejercicio1.ipynb",
         "parametros": {
             "calcular_retorno": "(110, 100) · (45.5, 52) · (7.35, 6.30) · (10, 0)",
@@ -26,7 +25,6 @@ EJERCICIOS = [
         "icono": ":material/compare_arrows:",
         "resumen": "Descarga dos acciones con yfinance y compara precio, rendimiento y volatilidad.",
         "datos": "Yahoo Finance (requiere conexión)",
-        "interactivo": True,  # True cuando su página tenga la versión interactiva
         "notebook": "entrega/ejercicio2.ipynb",
         "parametros": {
             "Tickers": "AAPL y MSFT",
@@ -41,7 +39,6 @@ EJERCICIOS = [
         "icono": ":material/show_chart:",
         "resumen": "SMA50 y SMA200 de Banco Santander y sus cruces (Golden y Death Cross).",
         "datos": "entrega/datos/SAN.csv",
-        "interactivo": True,  # True cuando su página tenga la versión interactiva
         "notebook": "entrega/ejercicio3.ipynb",
         "parametros": {
             "Activo": "SAN (Banco Santander)",
@@ -55,7 +52,6 @@ EJERCICIOS = [
         "icono": ":material/calendar_month:",
         "resumen": "Huecos del calendario, relleno con forward fill y media mensual de Naturgy.",
         "datos": "entrega/datos/NTGY.csv",
-        "interactivo": True,
         "notebook": "entrega/ejercicio4.ipynb",
         "parametros": {
             "Activo": "NTGY (Naturgy)",
@@ -71,7 +67,6 @@ EJERCICIOS = [
         "icono": ":material/travel_explore:",
         "resumen": "Las tablas de componentes y cambios del S&P 500 en Wikipedia.",
         "datos": "Wikipedia y CSV guardados",
-        "interactivo": True,
         "notebook": "entrega/ejercicio5.ipynb",
         "parametros": {
             "Componentes": "List_of_S&P_500_companies",

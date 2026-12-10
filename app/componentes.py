@@ -40,10 +40,12 @@ def cabecera_ejercicio(numero):
     return ejercicio
 
 
-def tabla_parametros(ejercicio):
-    """Tabla con los parámetros que fija el enunciado."""
+def parametros_del_enunciado(numero):
+    """Desplegable con la tabla de parámetros que fija el enunciado para un ejercicio."""
+    ejercicio = buscar_ejercicio(numero)
     filas = "\n".join(f"| {nombre} | {valor} |" for nombre, valor in ejercicio["parametros"].items())
-    st.markdown("| Parámetro | Valor del enunciado |\n|---|---|\n" + filas)
+    with st.expander("Parámetros del enunciado", icon=":material/assignment:"):
+        st.markdown("| Parámetro | Valor del enunciado |\n|---|---|\n" + filas)
 
 
 def mostrar_codigo(funcion):
@@ -54,18 +56,6 @@ def mostrar_codigo(funcion):
 def firma(funcion):
     """Devuelve la firma de una función como texto, por ejemplo 'f(a, b)'."""
     return f"{funcion.__name__}{inspect.signature(funcion)}"
-
-
-def pagina_en_preparacion(numero):
-    """Página provisional de un ejercicio, hasta que tenga su versión interactiva."""
-    ejercicio = cabecera_ejercicio(numero)
-    st.info(
-        "La versión interactiva de este ejercicio se añadirá en el siguiente paso. "
-        f"Mientras tanto, el resultado completo está en `{ejercicio['notebook']}`.",
-        icon=":material/construction:",
-    )
-    st.subheader("Parámetros del enunciado")
-    tabla_parametros(ejercicio)
 
 
 # --- Parámetros editables con los valores del enunciado por defecto ---------------------------

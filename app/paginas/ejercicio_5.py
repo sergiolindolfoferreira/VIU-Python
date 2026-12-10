@@ -5,7 +5,8 @@ from datetime import datetime
 import plotly.graph_objects as go
 import streamlit as st
 
-from componentes import MORADO_VIU, NARANJA_VIU, barra_parametros, cabecera_ejercicio, iniciar_parametros, mostrar_codigo
+from componentes import (MORADO_VIU, NARANJA_VIU, barra_parametros, cabecera_ejercicio, iniciar_parametros,
+                         mostrar_codigo, parametros_del_enunciado)
 from logica import ejercicio5
 from logica.ejercicio5 import (URL_CAMBIOS, URL_COMPONENTES, cambios_por_anio, componentes_por_sector,
                                empresas_con_mas_apariciones, leer_csv_guardados, mas_antiguas)
@@ -157,6 +158,7 @@ with codigo:
 
 # --- Explicación --------------------------------------------------------------------------------
 with explicacion:
+    parametros_del_enunciado(5)
     st.markdown(
         "#### Descargar la página\n"
         "`requests.get` pide la página a Wikipedia. Con el User-Agent por defecto de requests "

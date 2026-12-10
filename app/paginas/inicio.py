@@ -38,9 +38,6 @@ for inicio in range(0, len(EJERCICIOS), 3):
         with columna, st.container(border=True, height="stretch"):
             st.markdown(f"#### {ejercicio['icono']} {ejercicio['numero']} · {ejercicio['titulo']}")
             st.caption(ejercicio["resumen"])
-            if ejercicio["interactivo"]:
-                st.badge("Interactivo", icon=":material/check_circle:", color="green")
-            else:
-                st.badge("En preparación", icon=":material/construction:", color="orange")
+            st.badge(ejercicio["datos"], icon=":material/database:", color="gray")
             st.page_link(f"paginas/ejercicio_{ejercicio['numero']}.py", label="Abrir",
                          icon=":material/arrow_forward:")
