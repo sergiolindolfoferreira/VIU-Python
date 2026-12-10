@@ -26,7 +26,7 @@ EJERCICIOS = [
         "icono": ":material/compare_arrows:",
         "resumen": "Descarga dos acciones con yfinance y compara precio, rendimiento y volatilidad.",
         "datos": "Yahoo Finance (requiere conexión)",
-        "interactivo": False,  # True cuando su página tenga la versión interactiva
+        "interactivo": True,  # True cuando su página tenga la versión interactiva
         "notebook": "entrega/ejercicio2.ipynb",
         "parametros": {
             "Tickers": "AAPL y MSFT",
