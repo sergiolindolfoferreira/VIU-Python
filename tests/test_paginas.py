@@ -106,3 +106,28 @@ def test_ejercicio4_muestra_los_numeros_del_notebook_y_ajusta_el_anio():
 
     app.selectbox(key="ej4_activo").set_value("REE").run()
     assert not app.exception
+
+
+def test_ejercicio4_desde_posterior_a_hasta_avisa_sin_romper_la_pagina():
+    from datetime import date
+
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_4.py").run()
+    app.date_input(key="ej4_inicio").set_value(date(2019, 1, 1)).run()
+
+    assert not app.exception
+    assert any("anterior a «Hasta»" in w.value for w in app.warning)
+    assert app.date_input(key="ej4_inicio").value == date(2019, 1, 1)  # los selectores siguen ahí
+    assert app.selectbox(key="ej4_anio").disabled
+
+
+def test_ejercicio4_solo_ofrece_anios_con_cotizaciones():
+    """El 01/01/2019 no tiene cotización: 2019 no debe aparecer como año analizable."""
+    from datetime import date
+
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_4.py").run()
+    app.date_input(key="ej4_fin").set_value(date(2019, 1, 1)).run()
+
+    assert not app.exception
+    assert app.selectbox(key="ej4_anio").options == ["2016", "2017", "2018"]

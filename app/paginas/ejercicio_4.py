@@ -38,9 +38,13 @@ with resultado:
     primera, ultima = cierres.index[0].date(), cierres.index[-1].date()
     fechas_ajustadas = ajustar_fechas_al_rango(("ej4_inicio", "ej4_fin"), primera, ultima)
 
-    # El año analizado tiene que estar dentro del periodo: si deja de estarlo, se toma el último
-    anios = list(range(st.session_state["ej4_inicio"].year, st.session_state["ej4_fin"].year + 1))
-    if st.session_state["ej4_anio"] not in anios:
+    # Solo se pueden analizar los años con alguna cotización dentro del periodo (el 01/01/2019, por
+    # ejemplo, no tiene). Si el año elegido deja de estar disponible, se toma el último que lo esté.
+    # Con un periodo sin cotizaciones (o con «Desde» posterior a «Hasta») no hay años: el selector
+    # queda desactivado y más abajo se avisa del problema, sin perder los selectores de fecha.
+    con_datos = cierres.loc[str(st.session_state["ej4_inicio"]):str(st.session_state["ej4_fin"])].dropna()
+    anios = sorted(set(con_datos.index.year))
+    if anios and st.session_state["ej4_anio"] not in anios:
         st.session_state["ej4_anio"] = anios[-1]
 
     with st.container(border=True):
@@ -49,8 +53,10 @@ with resultado:
         c1.selectbox("Activo", options=list(ACTIVOS), format_func=lambda t: f"{t} · {ACTIVOS[t]}", key="ej4_activo")
         c2.date_input("Desde", min_value=primera, max_value=ultima, format="DD/MM/YYYY", key="ej4_inicio")
         c3.date_input("Hasta", min_value=primera, max_value=ultima, format="DD/MM/YYYY", key="ej4_fin")
-        c4.selectbox("Año analizado", options=anios, key="ej4_anio",
-                     help="Año del que se buscan los meses con mayor y menor precio medio.")
+        c4.selectbox("Año analizado", options=anios or [st.session_state["ej4_anio"]], key="ej4_anio",
+                     disabled=not anios,
+                     help="Año del que se buscan los meses con mayor y menor precio medio "
+                          "(solo años con cotizaciones en el periodo).")
 
     activo = st.session_state["ej4_activo"]
     aviso_fechas_ajustadas(activo, primera, ultima, fechas_ajustadas)
