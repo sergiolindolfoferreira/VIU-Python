@@ -74,3 +74,17 @@ def test_ejercicio3_valida_las_ventanas_y_cambia_de_activo():
     app.button(key="ej3_restablecer").click().run()
     app.selectbox(key="ej3_activo").set_value("NTGY").run()
     assert not app.exception
+
+
+def test_ejercicio3_ajusta_las_fechas_al_cambiar_a_un_activo_con_menos_historia():
+    """REE empieza el 01/07/2005: una fecha anterior elegida con SAN no debe romper la página."""
+    from datetime import date
+
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_3.py").run()
+    app.date_input(key="ej3_inicio").set_value(date(2004, 1, 2)).run()
+    app.selectbox(key="ej3_activo").set_value("REE").run()
+
+    assert not app.exception
+    assert app.date_input(key="ej3_inicio").value == date(2005, 7, 1)
+    assert any("se han ajustado las fechas" in i.value for i in app.info)

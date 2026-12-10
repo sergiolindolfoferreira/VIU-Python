@@ -27,18 +27,31 @@ resultado, codigo, explicacion = st.tabs(
 with resultado:
     iniciar_parametros("ej3", VALORES_ENUNCIADO)
     cierres = cargar(st.session_state["ej3_activo"])
+    primera, ultima = cierres.index[0].date(), cierres.index[-1].date()
+    # Al cambiar de activo, las fechas elegidas pueden quedar fuera de sus datos (REE empieza
+    # el 01/07/2005): se llevan al día más cercano con datos antes de dibujar los selectores.
+    fechas_ajustadas = []
+    for clave in ("ej3_inicio", "ej3_fin"):
+        elegida = st.session_state[clave]
+        ajustada = min(max(elegida, primera), ultima)
+        if ajustada != elegida:
+            st.session_state[clave] = ajustada
+            fechas_ajustadas.append(f"{elegida:%d/%m/%Y} → {ajustada:%d/%m/%Y}")
     with st.container(border=True):
         barra_parametros("ej3", VALORES_ENUNCIADO)
         c1, c2, c3, c4, c5 = st.columns(5)
         c1.selectbox("Activo", options=list(ACTIVOS), format_func=lambda t: f"{t} · {ACTIVOS[t]}", key="ej3_activo")
-        c2.date_input("Desde", min_value=cierres.index[0].date(), max_value=cierres.index[-1].date(),
+        c2.date_input("Desde", min_value=primera, max_value=ultima,
                       format="DD/MM/YYYY", key="ej3_inicio")
-        c3.date_input("Hasta", min_value=cierres.index[0].date(), max_value=cierres.index[-1].date(),
+        c3.date_input("Hasta", min_value=primera, max_value=ultima,
                       format="DD/MM/YYYY", key="ej3_fin")
         c4.number_input("Media corta (sesiones)", min_value=2, max_value=400, step=1, key="ej3_corta")
         c5.number_input("Media larga (sesiones)", min_value=3, max_value=600, step=1, key="ej3_larga")
 
     activo = st.session_state["ej3_activo"]
+    if fechas_ajustadas:
+        st.info(f"{activo} tiene datos del {primera:%d/%m/%Y} al {ultima:%d/%m/%Y}; se han ajustado las fechas: "
+                + ", ".join(fechas_ajustadas) + ".", icon=":material/info:")
     inicio, fin = st.session_state["ej3_inicio"], st.session_state["ej3_fin"]
     corta, larga = int(st.session_state["ej3_corta"]), int(st.session_state["ej3_larga"])
     sma_c, sma_l = f"SMA{corta}", f"SMA{larga}"
