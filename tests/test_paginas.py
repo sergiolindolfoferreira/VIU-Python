@@ -61,3 +61,16 @@ def test_ejercicio2_avisa_si_los_dos_tickers_son_iguales():
     app.text_input(key="ej2_ticker_b").set_value("aapl").run()
     assert any("ya es el primer ticker" in w.value for w in app.warning)
     assert not app.exception
+
+
+def test_ejercicio3_valida_las_ventanas_y_cambia_de_activo():
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_3.py").run()
+    assert [m.value for m in app.metric][:3] == ["1278", "49", "199"]
+
+    app.number_input(key="ej3_corta").set_value(250).run()
+    assert any("menos sesiones" in w.value for w in app.warning)
+
+    app.button(key="ej3_restablecer").click().run()
+    app.selectbox(key="ej3_activo").set_value("NTGY").run()
+    assert not app.exception

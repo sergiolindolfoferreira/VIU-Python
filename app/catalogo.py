@@ -41,7 +41,7 @@ EJERCICIOS = [
         "icono": ":material/show_chart:",
         "resumen": "SMA50 y SMA200 de Banco Santander y sus cruces (Golden y Death Cross).",
         "datos": "entrega/datos/SAN.csv",
-        "interactivo": False,  # True cuando su página tenga la versión interactiva
+        "interactivo": True,  # True cuando su página tenga la versión interactiva
         "notebook": "entrega/ejercicio3.ipynb",
         "parametros": {
             "Activo": "SAN (Banco Santander)",
