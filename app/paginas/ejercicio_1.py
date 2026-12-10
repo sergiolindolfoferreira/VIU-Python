@@ -74,13 +74,22 @@ with explicacion:
     )
     st.latex(r"r_t = \frac{P_t - P_{t-1}}{P_{t-1}} \cdot 100 \qquad s = \sqrt{\frac{\sum_{i=1}^{n}(r_i - \bar r)^2}{n-1}}")
 
-    precios_texto = st.session_state.get("ej1_volatilidad_precios", "100, 102, 99, 103, 101")
+    PRECIOS_ENUNCIADO = "100, 102, 99, 103, 101"
+    precios_texto = st.session_state.get("ej1_volatilidad_precios", PRECIOS_ENUNCIADO)
     try:
         precios = leer_precios(precios_texto)
         fu.calcular_volatilidad(precios)  # comprueba que hay al menos 3 precios
-    except ValueError:
-        precios = [100, 102, 99, 103, 101]
-    st.markdown(f"Paso a paso con los precios de la pestaña *Resultado* (`{precios_texto}`):")
+        st.markdown(f"Paso a paso con los precios de la pestaña *Resultado* (`{precios_texto}`):")
+    except ValueError as error:
+        # Si los precios del formulario no son válidos, lo decimos y usamos los del enunciado
+        st.warning(
+            f"Los precios de la pestaña *Resultado* (`{precios_texto}`) no son válidos: {error} "
+            "El paso a paso usa los precios del enunciado.",
+            icon=":material/warning:",
+        )
+        precios_texto = PRECIOS_ENUNCIADO
+        precios = leer_precios(precios_texto)
+        st.markdown(f"Paso a paso con los precios del enunciado (`{precios_texto}`):")
     # Mostramos 4 decimales y una raya donde no hay valor (el primer día no tiene retorno)
     st.dataframe(pasos_volatilidad(precios).map(lambda v: "—" if v != v else f"{v:.4f}"))
 

@@ -44,3 +44,12 @@ def test_ejercicio1_precio_inicial_cero_muestra_el_error():
     app.switch_page("paginas/ejercicio_1.py").run()
     app.number_input(key="ej1_retorno_precio_inicial").set_value(0.0).run()
     assert any("ValueError" in e.value for e in app.error)
+
+
+def test_ejercicio1_explicacion_avisa_si_los_precios_no_son_validos():
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_1.py").run()
+    app.text_input(key="ej1_volatilidad_precios").set_value("100, 102").run()
+    assert any("no son válidos" in w.value for w in app.warning)
+    assert any("precios del enunciado" in m.value for m in app.markdown)
+    assert not app.exception
