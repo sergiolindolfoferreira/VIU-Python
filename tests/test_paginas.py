@@ -53,3 +53,11 @@ def test_ejercicio1_explicacion_avisa_si_los_precios_no_son_validos():
     assert any("no son válidos" in w.value for w in app.warning)
     assert any("precios del enunciado" in m.value for m in app.markdown)
     assert not app.exception
+
+
+def test_ejercicio2_avisa_si_los_dos_tickers_son_iguales():
+    app = abrir_app()
+    app.switch_page("paginas/ejercicio_2.py").run()
+    app.text_input(key="ej2_ticker_b").set_value("aapl").run()
+    assert any("ya es el primer ticker" in w.value for w in app.warning)
+    assert not app.exception
