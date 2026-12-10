@@ -6,8 +6,14 @@ import streamlit as st
 
 from componentes import firma, mostrar_codigo, titulo
 from logica.entrega import fu
+from probar import probar_categoria, probar_retorno, probar_volatilidad
 
-FUNCIONES = [fu.calcular_retorno, fu.calcular_volatilidad, fu.categorizar_volatilidad]
+# Cada función con su formulario «Probar» (el mismo que en la página del Ejercicio 1)
+FUNCIONES = [
+    (fu.calcular_retorno, probar_retorno),
+    (fu.calcular_volatilidad, probar_volatilidad),
+    (fu.categorizar_volatilidad, probar_categoria),
+]
 
 titulo("Referencia de finanzas_utils")
 st.markdown(
@@ -16,7 +22,7 @@ st.markdown(
     "así que siempre coinciden con lo que se entrega."
 )
 
-for funcion in FUNCIONES:
+for funcion, probar in FUNCIONES:
     with st.container(border=True):
         st.markdown(f"### `{firma(funcion)}`")
         documentacion = inspect.getdoc(funcion)
@@ -26,3 +32,5 @@ for funcion in FUNCIONES:
             st.code(documentacion, language=None)
         with st.expander("Código fuente", icon=":material/code:"):
             mostrar_codigo(funcion)
+        with st.expander("Probar", icon=":material/play_arrow:"):
+            probar(f"ref_{funcion.__name__}")

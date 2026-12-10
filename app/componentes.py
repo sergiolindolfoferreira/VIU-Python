@@ -66,3 +66,40 @@ def pagina_en_preparacion(numero):
     )
     st.subheader("Parámetros del enunciado")
     tabla_parametros(ejercicio)
+
+
+# --- Parámetros editables con los valores del enunciado por defecto ---------------------------
+#
+# Cada widget guarda su valor en st.session_state con la clave "<grupo>_<nombre>".
+# Así podemos saber si el usuario ha cambiado algo y volver a los valores del enunciado.
+
+def iniciar_parametros(grupo, valores_enunciado):
+    """Pone los valores del enunciado en los widgets que todavía no tienen valor."""
+    for nombre, valor in valores_enunciado.items():
+        st.session_state.setdefault(f"{grupo}_{nombre}", valor)
+
+
+def _restablecer(grupo, valores_enunciado):
+    for nombre, valor in valores_enunciado.items():
+        st.session_state[f"{grupo}_{nombre}"] = valor
+
+
+def barra_parametros(grupo, valores_enunciado):
+    """Insignia «del enunciado» / «personalizados» y botón para volver a los valores del enunciado."""
+    personalizados = any(
+        st.session_state.get(f"{grupo}_{nombre}") != valor for nombre, valor in valores_enunciado.items()
+    )
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        if personalizados:
+            st.badge("Parámetros personalizados", icon=":material/tune:", color="orange")
+        else:
+            st.badge("Parámetros del enunciado", icon=":material/verified:", color="green")
+        st.button(
+            "Restablecer valores del enunciado",
+            key=f"{grupo}_restablecer",
+            icon=":material/restart_alt:",
+            type="tertiary",
+            disabled=not personalizados,
+            on_click=_restablecer,
+            args=(grupo, valores_enunciado),
+        )
